@@ -7,6 +7,7 @@ namespace SupplyManagement_Procurement
 {
     internal class Program
     {
+
         static void Main(string[] args)
         {
 
@@ -20,31 +21,34 @@ namespace SupplyManagement_Procurement
 
             while (Opt == "yes")
             {
+                Console.WriteLine("============================");
                 Console.WriteLine("\nSUPPLY MANAGEMENT OPTION:");
                 Console.WriteLine("\nA — Item's Availability: ");
                 Console.WriteLine("\nB — Purchase: ");
                 Console.WriteLine("\nC — Suppliers: ");
 
+                //METHOD!
                 Console.Write("\nOption: ");
                 string click = Console.ReadLine();
 
                 if (click == "A")
                 {
                     ItemsAvail();
-                    continue;
+                    break;
                 }
                 else if (click == "B")
                 {
                     Purchase();
-                    continue;
+                    break;
                 }
                 else if (click == "C")
                 {
                     Suppliers();
-                    continue;
+                    break;
                 }
                 else
                 {
+                    //METHOD!
                     Console.WriteLine("Invalid input. Please try again.");
                     break;
                 }
@@ -55,6 +59,11 @@ namespace SupplyManagement_Procurement
             }
         }
 
+        static void click ()
+        {
+            Console.Write("\nOption: ");
+            string click = Console.ReadLine();
+        }
 
         static void ItemsAvail()
         {
@@ -74,6 +83,7 @@ namespace SupplyManagement_Procurement
             Console.WriteLine("\nP — Protein");
             Console.WriteLine("\nC - Canned Goods");
 
+            //METHOD!
             Console.Write("\nOption: ");
             string click = Console.ReadLine();
 
@@ -83,6 +93,7 @@ namespace SupplyManagement_Procurement
                 List<String> sampleFreshProd;
                 sampleFreshProd = new List<String>() { "Fruits", "Vegetables" };
 
+                //METHOD!
                 foreach (var log in sampleFreshProd)
                 {
                     Console.WriteLine(log);
@@ -95,6 +106,7 @@ namespace SupplyManagement_Procurement
                 List<String> sampleProtein;
                 sampleProtein = new List<String>() { "Meat", "Fish", "Eggs" };
 
+                //METHOD!
                 foreach (var log in sampleProtein)
                 {
                     Console.WriteLine(log);
@@ -140,13 +152,67 @@ namespace SupplyManagement_Procurement
             //• Delete a vendor
             //• Search / view vendor details
 
+            Console.WriteLine("===============");
             Console.WriteLine("\nMENU:");
-            Console.WriteLine("\nA - Add ");
-            Console.WriteLine("\nP — Protein");
-            Console.WriteLine("\nC - Canned Goods");
+            Console.WriteLine("\nA - Add Supplier");
+            Console.WriteLine("\nB - Update Supplier's Info");
+            Console.WriteLine("\nC - Delete a Supplier's Info");
+            Console.WriteLine("\nD - Search/View for Suppliers");
 
             Console.Write("\nOption: ");
             string click = Console.ReadLine();
+
+            if (click=="A")
+            {
+                Console.WriteLine("===============");
+                Console.WriteLine("\nADDING SUPPLIER:");
+                List<String> supplierNames = new List<String>();
+                List<String> supplierNumbers = new List<String>();
+                List<String> supplierEmails= new List<String>();
+                List<String> supplierAddresses = new List<String>();
+
+                Console.Write("\nName: ");
+                string nameSupplier = Console.ReadLine();
+                Console.Write("\nContact Number: ");
+                string numberSupplier = Console.ReadLine();
+                Console.Write("\nEmail Address: ");
+                string emailSupplier = Console.ReadLine();
+                Console.Write("\nHome Address: ");
+                string addressSupplier = Console.ReadLine();
+
+                if (nameSupplier !=null && numberSupplier !=null && emailSupplier != null && addressSupplier !=null)
+                {
+                    supplierNames.Add(nameSupplier);
+                    supplierNumbers.Add(numberSupplier);
+                    supplierEmails.Add(emailSupplier);
+                    supplierAddresses.Add(addressSupplier);
+
+                    foreach (var log in supplierNames)
+                    {
+                        Console.WriteLine("Supplier Names: "+log);
+                    }
+                    foreach (var log in supplierNumbers)
+                    {
+                        Console.WriteLine("Supplier Numbers: " + log);
+                    }
+                    foreach (var log in supplierEmails)
+                    {
+                        Console.WriteLine("Supplier Emails: " + log);
+                    }
+
+                    foreach (var log in supplierAddresses)
+                    {
+                        Console.WriteLine("Supplier Addresses: " + log);
+                    }
+
+                } else
+                {
+                    Console.WriteLine("Inputs must be complete! Try Again");
+                }
+
+
+            }
+            
 
 
         }
